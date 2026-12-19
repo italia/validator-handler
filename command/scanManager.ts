@@ -14,6 +14,7 @@ import { spawnSync } from "child_process";
 
 import path, { dirname } from "path";
 import { fileURLToPath } from "url";
+import { stripVTControlCharacters } from "util";
 import Redis from "ioredis";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -120,19 +121,12 @@ dbSM
     process.exit(1);
   });
 
-const cleanConsoleOutput = (consoleOutput: string) => {
-  return consoleOutput
-    .replace("/[32m/g", "")
-    .replace("/[0m/g", "")
-    .replace("//g", "");
-};
-
 const uploadLogs = async (
   entityId: number,
   jobId: string,
   logString: string,
 ): Promise<string> => {
-  const cleanedLogString = cleanConsoleOutput(logString);
+  const cleanedLogString = stripVTControlCharacters(logString);
   return await upload(
     cleanedLogString,
     entityId + "/" + jobId + "/" + "logs.txt",
