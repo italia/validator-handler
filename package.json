@@ -1,6 +1,6 @@
 {
   "name": "crawler-handler",
-  "version": "3.1.27",
+  "version": "3.2.0",
   "description": "Handler per il validatore di comuni e scuole",
   "main": "index.js",
   "type": "module",

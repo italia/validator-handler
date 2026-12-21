@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0](https://github.com/italia/validator-handler/compare/v3.1.27...v3.2.0) (2026-12-21)
+
+
+### Features
+
+* authenticate to PA2026 Salesforce with client credentials flow ([93f0819](https://github.com/italia/validator-handler/commit/93f081977f41d66fa5591f6916f40a1ec66db8a0))
+
 ## [3.1.27](https://github.com/italia/validator-handler/compare/v3.1.26...v3.1.27) (2026-05-20)
 
 
