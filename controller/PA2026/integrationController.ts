@@ -31,11 +31,9 @@ const retrieveToken = async () => {
         "Content-Type": "application/x-www-form-urlencoded",
       },
       qs.stringify({
-        grant_type: process.env.PA2026_AUTH_GRANT_TYPE,
+        grant_type: "client_credentials",
         client_id: process.env.PA2026_AUTH_CLIENT_ID,
         client_secret: process.env.PA2026_AUTH_CLIENT_SECRET,
-        username: process.env.PA2026_AUTH_USERNAME,
-        password: process.env.PA2026_AUTH_PASSWORD,
       }),
     );
 
