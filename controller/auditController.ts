@@ -177,7 +177,10 @@ const cleanSchoolJSONReport = async (jsonResult: string) => {
     securityStatus = true;
   }
 
-  const performanceScore = await getPerformanceScore(parsedResult);
+  const performanceScore = await getPerformanceScore(
+    parsedResult,
+    "lighthouse_school",
+  );
   let performanceStatus = true;
   if (performanceScore < 0.5) {
     performanceStatus = false;
@@ -276,7 +279,7 @@ const getAuditByClusterGroup = async (
   return auditList;
 };
 
-const getPerformanceScore = async (jsonResult) => {
+const getPerformanceScore = async (jsonResult, auditId = "lighthouse") => {
   if (jsonResult === undefined || jsonResult === null) {
     return 0;
   }
@@ -285,15 +288,15 @@ const getPerformanceScore = async (jsonResult) => {
     return 0;
   }
 
-  if (!("lighthouse" in jsonResult.audits)) {
+  if (!(auditId in jsonResult.audits)) {
     return 0;
   }
 
-  if (!("score" in jsonResult.audits.lighthouse)) {
+  if (!("score" in jsonResult.audits[auditId])) {
     return 0;
   }
 
-  return jsonResult.audits.lighthouse.score;
+  return jsonResult.audits[auditId].score;
 };
 
 const getImprovementPlanScore = async (jsonResult) => {
