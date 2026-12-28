@@ -51,7 +51,29 @@ const retrieveToken = async () => {
   }
 };
 
-const callQuery = async (query: string, retry = 3) => {
+const callQuery = async (query: string) => {
+  const result = await callQueryPage(
+    process.env.PA2026_QUERY_PATH + "/?q=" + query,
+  );
+
+  // Salesforce splits large results: every page but the last one links the next
+  let page = result;
+  while (page?.nextRecordsUrl) {
+    page = await callQueryPage(page.nextRecordsUrl);
+    if (!page) {
+      console.log(
+        `CALL QUERY: read only ${result.records.length} of ${result.totalSize} records`,
+      );
+      break;
+    }
+
+    result.records.push(...page.records);
+  }
+
+  return result;
+};
+
+const callQueryPage = async (path: string, retry = 3) => {
   if (retry <= 0) {
     return null;
   }
@@ -59,7 +81,6 @@ const callQuery = async (query: string, retry = 3) => {
   try {
     const tokenObj: Token = await new tokenController(dbWS).retrieve();
 
-    const path = process.env.PA2026_QUERY_PATH + "/?q=" + query;
     const result = await call("get", tokenObj.instanceUrl, path, {
       Authorization: "Bearer " + tokenObj.value,
     });
@@ -73,7 +94,7 @@ const callQuery = async (query: string, retry = 3) => {
     console.log("CALL QUERY EXCEPTION: ", e.toString());
   }
 
-  return await callQuery(query, retry - 1);
+  return await callQueryPage(path, retry - 1);
 };
 
 const callPatch = async (body: object, path: string, retry = 3) => {
