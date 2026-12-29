@@ -101,6 +101,7 @@ export class jobController {
         ...{
           offset: offset,
           limit: limit,
+          order: [["id", "ASC"]],
         },
       };
     }
@@ -369,6 +370,7 @@ export class jobController {
         where: sequelizeWhere,
         offset: parseInt(page) * parseInt(limit),
         limit: parseInt(limit),
+        order: [["id", "ASC"]],
         include: [includeEntity],
       };
     } else {

@@ -135,6 +135,7 @@ export class userController {
       userQueryArgs = {
         limit: limit,
         offset: page * limit,
+        order: [["id", "ASC"]],
       };
     }
 
