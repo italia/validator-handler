@@ -48,6 +48,7 @@ export class entityController {
         ...queryObj,
         offset: parseInt(page) * parseInt(limit),
         limit: parseInt(limit),
+        order: [["id", "ASC"]],
       };
     }
 
